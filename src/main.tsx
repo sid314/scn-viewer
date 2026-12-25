@@ -74,6 +74,11 @@ async function load(choose = false) {
     if (!source) return;
     last = JSON.stringify(source.versions);
     const next = await assemble(source, model);
+    if (next.items.length) {
+      await invoke("remember_scene").catch((e) =>
+        next.warnings.push(`Could not save the last scenario: ${e}`),
+      );
+    }
     const same = model?.source.path === source.path;
     const { selected, hidden } = store.getState();
     store.setState({

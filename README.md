@@ -1,6 +1,6 @@
 # SCN Viewer
 
-Local Tauri / Three.js viewer for Stonefish robot geometry. Launch `scn-viewer /path/to/scene.scn` or use **Open**. With no argument the viewer tries `~/Projects/rovc/rovc.scn`. Relative OBJ paths start at the scenario's directory. The app reads your files without editing them.
+Local Tauri / Three.js viewer for Stonefish robot geometry. Launch `scn-viewer /path/to/scene.scn` or use **Open**. With no argument, `scn-viewer` reopens the last scenario. On first launch or if the file was moved or deleted, it opens the file picker. Relative OBJ paths start at the scenario's directory. The app reads your files without editing them.
 
 Drag to orbit, right-drag to pan, scroll to zoom. Select in the tree or viewport; **F** fits the selection, **Esc** clears it. The scan icon fits visible components. Toggle layers with the eye icons. Hide Visual or use X-ray to inspect internal volumes. **Ctrl+O** opens a file, **Ctrl+R** reloads. Auto-reload checks file metadata once a second and keeps the camera when reloading the same scene.
 

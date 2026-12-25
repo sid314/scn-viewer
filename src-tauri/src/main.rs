@@ -70,7 +70,7 @@ async fn scenario(
     session: State<'_, Session>,
     choose: bool,
 ) -> Result<Option<Scenario>, String> {
-    if choose {
+    if choose || session.lock().unwrap().scene.is_none() {
         let Some(file) = app
             .dialog()
             .file()
@@ -86,6 +86,31 @@ async fn scenario(
         };
     }
     session.lock().unwrap().load()
+}
+
+fn previous_scene(config: &Path) -> Option<PathBuf> {
+    fs::read_to_string(config.join("last-scene"))
+        .ok()
+        .map(PathBuf::from)
+        .filter(|path| path.is_absolute() && path.is_file())
+}
+
+fn save_scene(config: &Path, path: &Path) -> std::io::Result<()> {
+    let file = config.join("last-scene");
+    if previous_scene(config).as_deref() == Some(path) {
+        return Ok(());
+    }
+    fs::create_dir_all(config)?;
+    fs::write(file, path.as_os_str().as_encoded_bytes())
+}
+
+#[tauri::command]
+fn remember_scene(app: tauri::AppHandle, session: State<Session>) -> Result<(), String> {
+    let config = app.path().app_config_dir().map_err(|e| e.to_string())?;
+    if let Some(path) = &session.lock().unwrap().scene {
+        save_scene(&config, path).map_err(|e| e.to_string())?;
+    }
+    Ok(())
 }
 #[tauri::command]
 fn versions(session: State<Session>) -> Versions {
@@ -159,20 +184,35 @@ fn main() {
             let scene = std::env::args_os()
                 .nth(1)
                 .map(|p| std::env::current_dir().unwrap().join(p))
-                .or_else(|| {
-                    std::env::var_os("HOME")
-                        .map(|p| PathBuf::from(p).join("Projects/rovc/rovc.scn"))
-                        .filter(|p| p.is_file())
-                });
+                .or_else(|| previous_scene(&app.path().app_config_dir().ok()?));
             app.manage(Session::new(Files {
                 scene,
                 ..Default::default()
             }));
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![scenario, versions, mesh])
+        .invoke_handler(tauri::generate_handler![
+            scenario,
+            versions,
+            mesh,
+            remember_scene
+        ])
         .run(tauri::generate_context!())
         .expect("Unable to start SCN Viewer");
+}
+
+#[test]
+fn remembers_existing_scenarios_only() {
+    let config = std::env::temp_dir().join(format!("scn-viewer-test-{}", std::process::id()));
+    fs::create_dir(&config).unwrap();
+    assert_eq!(previous_scene(&config), None);
+    let scene = config.join("example scene.scn");
+    fs::write(&scene, "<scenario/>").unwrap();
+    save_scene(&config, &scene).unwrap();
+    assert_eq!(previous_scene(&config).as_ref(), Some(&scene));
+    fs::remove_file(scene).unwrap();
+    assert_eq!(previous_scene(&config), None);
+    fs::remove_dir_all(config).unwrap();
 }
 
 #[test]
