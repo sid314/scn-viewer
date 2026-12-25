@@ -1,0 +1,25 @@
+# Frontend dependencies and build output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+*.log
+
+# Rust builds and Tauri-generated schemas
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# Local settings and signing keys
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Editor and OS files
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db

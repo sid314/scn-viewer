@@ -1,0 +1,401 @@
+@import "tailwindcss";
+:root {
+  font:
+    13px system-ui,
+    sans-serif;
+  color: #d3dce6;
+  color-scheme: dark;
+  --edge: #29313b;
+  --panel: #171c23;
+  --accent: #64dfc7;
+  --sub: #93a3b5;
+}
+main {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  user-select: none;
+}
+svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.7;
+  flex-shrink: 0;
+}
+button,
+.brand,
+h2,
+.title,
+footer,
+.notice,
+.warn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+button {
+  padding: 7px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #b3c0cf;
+  white-space: nowrap;
+  font-weight: 500;
+  transition: background 0.12s;
+}
+button:hover,
+.row:hover {
+  background: #26313c;
+  color: white;
+}
+button:disabled {
+  opacity: 0.5;
+}
+header,
+footer,
+aside {
+  background: var(--panel);
+}
+header {
+  height: 59px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--edge);
+}
+.brand {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-right: 24px;
+  color: white;
+  gap: 5px;
+}
+.brand span {
+  font-weight: 400;
+  color: #b9c8d6;
+}
+.brand svg {
+  color: var(--accent);
+  width: 26px;
+  height: 26px;
+  margin-right: 5px;
+}
+.open {
+  background: var(--accent);
+  color: #0a2523;
+  font-weight: 650;
+  padding: 8px 15px;
+}
+.open:hover {
+  background: #9ceede;
+  color: #0a2523;
+}
+.on,
+.active button {
+  color: var(--accent);
+}
+.switch {
+  display: block;
+  width: 23px;
+  height: 13px;
+  border-radius: 20px;
+  background: #414954;
+  padding: 2px;
+}
+.switch:before {
+  content: "";
+  display: block;
+  background: white;
+  border-radius: 50%;
+  width: 9px;
+  height: 9px;
+}
+.on .switch {
+  background: var(--accent);
+}
+.on .switch:before {
+  background: #123934;
+  margin-left: auto;
+}
+.workspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+aside {
+  width: clamp(211px, 18vw, 280px);
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--edge);
+}
+.inspector {
+  width: clamp(244px, 20vw, 315px);
+  border-left: 1px solid var(--edge);
+  border-right: none;
+}
+h2,
+h3 {
+  font-weight: 650;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.3px;
+  color: var(--sub);
+}
+h2 {
+  min-height: 46px;
+  padding: 0 17px;
+  border-bottom: 1px solid var(--edge);
+}
+.scroll {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #344150 transparent;
+  padding: 9px;
+}
+.robot {
+  color: white;
+  font-weight: 620;
+  font-size: 14px;
+  width: 100%;
+}
+.robot svg {
+  color: var(--accent);
+}
+.branch {
+  margin-top: 5px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  border-radius: 5px;
+}
+.row button {
+  background: none;
+  padding: 6px 7px;
+  color: inherit;
+  min-width: 0;
+}
+.row button:last-child {
+  color: #8293a6;
+}
+.row button:last-child:hover {
+  color: white;
+}
+.row svg {
+  width: 15px;
+}
+small {
+  font: 11px monospace;
+  color: var(--sub);
+}
+.leaf {
+  padding-left: 31px;
+  font-size: 12px;
+  color: #b3c1cf;
+}
+.leaf button {
+  font-weight: 400;
+}
+.leaf:not(:hover):not(.muted) button:last-child {
+  opacity: 0;
+}
+i {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.muted {
+  opacity: 0.5;
+}
+.active,
+.modes .on {
+  background: #203b3d;
+  color: var(--accent);
+}
+.inspector .scroll {
+  padding: 0;
+  user-select: text;
+}
+section {
+  border-bottom: 1px solid var(--edge);
+  padding: 18px;
+}
+.title {
+  font-weight: 600;
+  font-size: 15px;
+  color: white;
+  overflow-wrap: anywhere;
+}
+.title svg {
+  color: var(--accent);
+  width: 19px;
+  height: 19px;
+}
+p {
+  line-height: 1.65;
+  color: var(--sub);
+  margin-top: 8px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.path {
+  font: 11px/1.6 monospace;
+}
+h3 {
+  margin-bottom: 11px;
+}
+dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 9px;
+  font-size: 12px;
+  padding: 5px 0;
+  overflow-wrap: anywhere;
+}
+dt {
+  color: var(--sub);
+}
+dt:first-letter {
+  text-transform: uppercase;
+}
+dd {
+  text-align: right;
+  max-width: 63%;
+  font-family: monospace;
+}
+.outlined {
+  margin-top: 14px;
+  border: 1px solid #364351;
+  width: 100%;
+  justify-content: center;
+}
+.vector {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+.vector div {
+  font: 12px monospace;
+  background: #10151b;
+  border: 1px solid var(--edge);
+  border-radius: 5px;
+  padding: 8px 3px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.vector b {
+  display: block;
+  margin-bottom: 6px;
+  color: #ff9387;
+}
+.vector div:nth-child(2) b {
+  color: #79e4ad;
+}
+.vector div:nth-child(3) b {
+  color: #7eb3ff;
+}
+.stage {
+  flex: 1;
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 40%, #212f3d, #10161f 80%);
+}
+.stage > canvas {
+  position: absolute;
+  inset: 0;
+}
+.stage .compass {
+  pointer-events: none;
+  inset: auto 12px 12px auto;
+  width: 90px;
+  height: 90px;
+}
+.toolbar,
+.modes,
+.notice,
+.warn {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+.toolbar {
+  top: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: max-content;
+  max-width: 100%;
+}
+.toolbar > div,
+.modes,
+.notice,
+.warn {
+  display: flex;
+  border-radius: 9px;
+  background: #171e27f5;
+  border: 1px solid #34404e;
+  padding: 3px;
+  box-shadow: 0 4px 16px #0003;
+}
+.toolbar button,
+.modes button {
+  font-size: 12px;
+  padding: 7px 10px;
+}
+.modes {
+  bottom: 22px;
+  gap: 1px;
+}
+.notice {
+  top: 45%;
+  padding: 12px 16px;
+  white-space: nowrap;
+}
+.warn {
+  top: 78px;
+  color: #ffce8e;
+  padding: 10px;
+  width: 88%;
+  max-height: 30%;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+footer {
+  padding: 0 15px;
+  font-size: 11px;
+  color: #9cabbc;
+  min-height: 31px;
+  border-top: 1px solid var(--edge);
+}
+footer span {
+  margin-left: 8px;
+  padding-left: 14px;
+  border-left: 1px solid #37424f;
+}
+footer svg {
+  margin-left: 8px;
+  width: 14px;
+}
+kbd {
+  border: 1px solid #43515e;
+  border-radius: 4px;
+  padding: 0 5px;
+  margin-left: 6px;
+}
+@media (max-width: 1000px) {
+  .stage .compass {
+    bottom: 62px;
+  }
+  .toolbar {
+    gap: 3px;
+  }
+  .toolbar button {
+    padding: 7px;
+  }
+  .warn {
+    top: 105px;
+  }
+}

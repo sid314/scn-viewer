@@ -1,0 +1,7 @@
+{
+  "productName":"SCN Viewer",
+  "identifier":"local.stonefish.scnviewer",
+  "build":{"frontendDist":"../dist","devUrl":"http://localhost:5173","beforeDevCommand":"npm run dev","beforeBuildCommand":"npm run build"},
+  "app":{"windows":[{"title":"SCN Viewer","width":1360,"height":860,"minWidth":840,"minHeight":560}],"security":{"csp":"default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src ipc: http://ipc.localhost 'self'"}},
+  "bundle":{"active":false,"icon":["icon.png"]}
+}
